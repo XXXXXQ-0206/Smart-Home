@@ -19,4 +19,7 @@ jobs:
       - name: Reject obvious secret material
         shell: bash
         run: |
-          ! grep -RInE '147302041ec8a629|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|ghp_[A-Za-z0-9_]+' --exclude-dir=.git .
+          ! grep -RInE \
+            --exclude-dir=.git \
+            --exclude='.github/workflows/static-check.yml' \
+            '147302041ec8a629|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|ghp_[A-Za-z0-9_]+' .
